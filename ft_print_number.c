@@ -6,16 +6,18 @@
 /*   By: muchqoub <muchqoub@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 15:38:46 by muchqoub          #+#    #+#             */
-/*   Updated: 2026/11/18 16:43:22 by muchqoub         ###   ########.fr       */
+/*   Updated: 2026/11/18 18:51:36 by muchqoub         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_print_number(int number, int count)
+int	ft_print_number(int number)
 {
 	char	digit;
+	int		count;
 
+	count = 0;
 	if (number == -2147483648)
 	{
 		count += write(1, "-2147483648", 11);
@@ -27,7 +29,7 @@ int	ft_print_number(int number, int count)
 		number = -number;
 	}
 	if (number >= 10)
-		count = ft_print_number(number / 10, count);
+		count = ft_print_number(number / 10);
 	digit = (number % 10) + '0';
 	count += write(1, &digit, 1);
 	return (count);

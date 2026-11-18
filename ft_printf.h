@@ -6,7 +6,7 @@
 /*   By: muchqoub <muchqoub@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 11:50:50 by muchqoub          #+#    #+#             */
-/*   Updated: 2026/11/18 15:52:57 by muchqoub         ###   ########.fr       */
+/*   Updated: 2026/11/18 18:48:25 by muchqoub         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 
 int	ft_printf(const char *format, ...);
 int	ft_print_char(char c);
-int	ft_print_str(char *str, int count);
-int	ft_print_number(int number, int count);
+int	ft_print_str(char *str);
+int	ft_print_number(int number);
 
 #endif

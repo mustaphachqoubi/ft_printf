@@ -6,22 +6,33 @@
 /*   By: muchqoub <muchqoub@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 11:50:12 by muchqoub          #+#    #+#             */
-/*   Updated: 2026/11/18 17:15:30 by muchqoub         ###   ########.fr       */
+/*   Updated: 2026/11/18 18:55:37 by muchqoub         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 #include <stdio.h>
 
-static int	ft_print_conversion(va_list args, char format, int count)
+static int	ft_print_conversion(va_list args, char format)
 {
-	if (format == 's')
-		return (ft_print_str(va_arg(args, char *), count));
-	else if (format == 'c')
+	if (format == 'c')
 		return (ft_print_char(va_arg(args, int)));
+	else if (format == 's')
+		return (ft_print_str(va_arg(args, char *)));
 	else if (format == 'd' || format == 'i')
-		return (ft_print_number(va_arg(args, int), count));
-	return (count);
+		return (ft_print_number(va_arg(args, int)));
+	// else if (format == 'u')
+	// {
+	// }
+	// else if (format == 'x')
+	// {
+	// }
+	// else if (format == 'X')
+	// {
+	// }
+	else if (format == '%')
+		return (ft_print_char('%'));
+	return (0);
 }
 
 static int	ft_print_which(va_list args, const char *format, int count)
@@ -33,7 +44,7 @@ static int	ft_print_which(va_list args, const char *format, int count)
 	while (format[i])
 	{
 		if (format[i] == '%')
-			num = ft_print_conversion(args, format[++i], count);
+			num = ft_print_conversion(args, format[++i]);
 		else
 			num = ft_print_char(format[i]);
 		if (num == ERR)
@@ -57,3 +68,11 @@ int	ft_printf(const char *format, ...)
 	va_end(args);
 	return (count);
 }
+//
+// int	main(void)
+// {
+// 	int	x;
+//
+// 	x = ft_printf(" NULL %s NULL ", NULL);
+// 	printf("\n%d\n", x);
+// }
