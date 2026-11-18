@@ -6,7 +6,7 @@
 /*   By: muchqoub <muchqoub@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 11:50:12 by muchqoub          #+#    #+#             */
-/*   Updated: 2026/11/18 16:47:47 by muchqoub         ###   ########.fr       */
+/*   Updated: 2026/11/18 17:15:30 by muchqoub         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,12 +56,4 @@ int	ft_printf(const char *format, ...)
 	count += ft_print_which(args, format, count);
 	va_end(args);
 	return (count);
-}
-
-int	main(void)
-{
-	int	x;
-
-	x = printf("%d", 35);
-	printf("\n%d\n", x);
 }
