@@ -6,39 +6,33 @@
 /*   By: muchqoub <muchqoub@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 11:50:12 by muchqoub          #+#    #+#             */
-/*   Updated: 2026/11/17 14:46:28 by muchqoub         ###   ########.fr       */
+/*   Updated: 2026/11/18 12:21:05 by muchqoub         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 #include <stdio.h>
 
-static int	ft_print_conversion(char format)
+static int	ft_print_conversion(va_list args, char format)
 {
-	return (write(1, &format, 1));
 }
 
 static int	ft_print_which(va_list args, const char *format, int count)
 {
 	int	i;
-	int	j;
+	int	err;
 
-	j = 0;
 	i = 0;
 	while (format[i])
 	{
-		if (*format == '%')
-		{
-			format++;
-			while (CONVERSIONS[j])
-			{
-				if (CONVERSIONS[j] == format[i])
-					return (ft_print_conversion(format[i]));
-				j++;
-			}
-		}
+		if (format[i] == '%')
+			err = ft_print_conversion(format[++i]);
 		else
-			count += ft_print_char(format[i++]);
+			err = ft_print_char(format[i]);
+		if (err == ERR)
+			return (ERR);
+		count += err;
+		i++;
 	}
 	return (count);
 }
@@ -59,8 +53,8 @@ int	ft_printf(const char *format, ...)
 
 int	main(void)
 {
-	int	n;
+	int	x;
 
-	n = printf("%d");
-	printf("%d", n);
+	x = ft_printf("hello% fdfd");
+	printf("%d", x);
 }
