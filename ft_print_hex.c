@@ -6,11 +6,10 @@
 /*   By: muchqoub <muchqoub@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 09:48:34 by muchqoub          #+#    #+#             */
-/*   Updated: 2026/11/19 13:48:39 by muchqoub         ###   ########.fr       */
+/*   Updated: 2026/11/19 15:36:48 by muchqoub         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "ft_printf.h"
-#include <stdio.h>
 
 static int	helper(int hex, char format)
 {

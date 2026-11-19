@@ -6,12 +6,11 @@
 /*   By: muchqoub <muchqoub@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 11:50:12 by muchqoub          #+#    #+#             */
-/*   Updated: 2026/11/19 14:29:01 by muchqoub         ###   ########.fr       */
+/*   Updated: 2026/11/19 15:36:36 by muchqoub         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-#include <stdio.h>
 
 static int	ft_print_conversion(va_list args, char format)
 {
