@@ -6,13 +6,13 @@
 /*   By: muchqoub <muchqoub@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 15:38:46 by muchqoub          #+#    #+#             */
-/*   Updated: 2026/11/19 14:13:49 by muchqoub         ###   ########.fr       */
+/*   Updated: 2026/11/19 14:23:06 by muchqoub         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_print_number(int number)
+int	ft_print_number(long number)
 {
 	char	digit;
 	int		count;
