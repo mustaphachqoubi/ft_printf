@@ -6,7 +6,7 @@
 /*   By: muchqoub <muchqoub@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 09:48:34 by muchqoub          #+#    #+#             */
-/*   Updated: 2026/11/19 12:08:21 by muchqoub         ###   ########.fr       */
+/*   Updated: 2026/11/19 13:48:39 by muchqoub         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "ft_printf.h"
@@ -28,7 +28,7 @@ static int	helper(int hex, char format)
 	return (write(1, &c, 1));
 }
 
-int	ft_print_hex(unsigned int number, char format)
+int	ft_print_hex(unsigned long number, char format)
 {
 	int	count;
 	int	hex;
