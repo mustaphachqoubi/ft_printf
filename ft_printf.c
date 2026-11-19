@@ -6,7 +6,7 @@
 /*   By: muchqoub <muchqoub@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 11:50:12 by muchqoub          #+#    #+#             */
-/*   Updated: 2026/11/19 13:54:28 by muchqoub         ###   ########.fr       */
+/*   Updated: 2026/11/19 14:14:08 by muchqoub         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,17 +63,16 @@ int	ft_printf(const char *format, ...)
 	va_end(args);
 	return (count);
 }
-
+//
 // int	main(void)
 // {
-// 	int		x;
-// 	char	*p;
+// 	int	x;
 //
-// 	p = "hello";
-// 	printf("mine: \n");
-// 	x = ft_printf("%p", &p);
+// 	ft_printf("mine: \n");
+// 	x = ft_printf("%d", -10);
 // 	printf("\n%d\n", x);
+// 	printf("\n#####\n");
 // 	printf("original: \n");
-// 	x = printf("%p", &p);
+// 	x = printf("%d", -10);
 // 	printf("\n%d\n", x);
 // }
