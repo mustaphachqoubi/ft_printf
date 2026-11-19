@@ -6,15 +6,15 @@
 /*   By: muchqoub <muchqoub@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 11:50:50 by muchqoub          #+#    #+#             */
-/*   Updated: 2026/11/19 14:23:28 by muchqoub         ###   ########.fr       */
+/*   Updated: 2026/11/19 16:10:03 by muchqoub         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FT_PRINTF_H
 # define FT_PRINTF_H
-# include <stdarg.h>
-# include <stdlib.h>
-# include <unistd.h>
+# include <stdarg.h> // va_list, va_start, va_arg, va_end
+# include <stddef.h> // NULL
+# include <unistd.h> // write
 
 # define ERR -1
 
