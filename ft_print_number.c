@@ -6,7 +6,7 @@
 /*   By: muchqoub <muchqoub@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 15:38:46 by muchqoub          #+#    #+#             */
-/*   Updated: 2026/11/19 14:23:06 by muchqoub         ###   ########.fr       */
+/*   Updated: 2026/11/19 17:07:59 by muchqoub         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,21 +16,27 @@ int	ft_print_number(long number)
 {
 	char	digit;
 	int		count;
+	int		num;
 
+	num = 0;
 	count = 0;
-	if (number == -2147483648)
-	{
-		count += write(1, "-2147483648", 11);
-		return (count);
-	}
 	if (number < 0)
 	{
-		count += write(1, "-", 1);
+		if (write(1, "-", 1) == ERR)
+			return (ERR);
+		count++;
 		number = -number;
 	}
 	if (number >= 10)
-		count += ft_print_number(number / 10);
+	{
+		num = ft_print_number(number / 10);
+		if (num == ERR)
+			return (ERR);
+		count += num;
+	}
 	digit = (number % 10) + '0';
-	count += write(1, &digit, 1);
-	return (count);
+	num = write(1, &digit, 1);
+	if (num == ERR)
+		return (ERR);
+	return (count + 1);
 }
