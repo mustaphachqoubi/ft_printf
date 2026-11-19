@@ -6,7 +6,7 @@
 /*   By: muchqoub <muchqoub@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 11:50:12 by muchqoub          #+#    #+#             */
-/*   Updated: 2026/11/18 18:55:37 by muchqoub         ###   ########.fr       */
+/*   Updated: 2026/11/19 12:09:12 by muchqoub         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,15 +21,8 @@ static int	ft_print_conversion(va_list args, char format)
 		return (ft_print_str(va_arg(args, char *)));
 	else if (format == 'd' || format == 'i')
 		return (ft_print_number(va_arg(args, int)));
-	// else if (format == 'u')
-	// {
-	// }
-	// else if (format == 'x')
-	// {
-	// }
-	// else if (format == 'X')
-	// {
-	// }
+	else if (format == 'x' || format == 'X')
+		return (ft_print_hex(va_arg(args, unsigned int), format));
 	else if (format == '%')
 		return (ft_print_char('%'));
 	return (0);
@@ -73,6 +66,10 @@ int	ft_printf(const char *format, ...)
 // {
 // 	int	x;
 //
-// 	x = ft_printf(" NULL %s NULL ", NULL);
+// 	printf("mine: \n");
+// 	x = ft_printf("%x", 8000);
+// 	printf("\n%d\n", x);
+// 	printf("original: \n");
+// 	x = printf("%x", 8000);
 // 	printf("\n%d\n", x);
 // }
