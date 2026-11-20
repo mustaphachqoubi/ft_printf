@@ -6,7 +6,7 @@
 /*   By: muchqoub <muchqoub@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 09:48:34 by muchqoub          #+#    #+#             */
-/*   Updated: 2026/11/19 15:36:48 by muchqoub         ###   ########.fr       */
+/*   Updated: 2026/11/20 09:29:03 by muchqoub         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "ft_printf.h"
@@ -37,21 +37,16 @@ int	ft_print_hex(unsigned long number, char format)
 	hex = 0;
 	count = 0;
 	if (number == 0)
+		return (write(1, "0", 1));
+	hex = number % 16;
+	if (number >= 16)
 	{
-		count += write(1, "0", 1);
-		return (count);
+		num = ft_print_hex(number / 16, format);
+		if (num == ERR)
+			return (ERR);
 	}
-	else
-	{
-		hex = number % 16;
-		if (number >= 16)
-		{
-			num = ft_print_hex(number / 16, format);
-			if (num == ERR)
-				return (ERR);
-		}
-	}
-	count += helper(hex, format);
-	count += num;
-	return (count);
+	count = helper(hex, format);
+	if (count == ERR)
+		return (ERR);
+	return (count + num);
 }

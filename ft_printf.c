@@ -6,7 +6,7 @@
 /*   By: muchqoub <muchqoub@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 11:50:12 by muchqoub          #+#    #+#             */
-/*   Updated: 2026/11/19 15:36:36 by muchqoub         ###   ########.fr       */
+/*   Updated: 2026/11/20 09:19:06 by muchqoub         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,12 @@ static int	ft_print_which(va_list args, const char *format, int count)
 	while (format[i])
 	{
 		if (format[i] == '%')
-			num = ft_print_conversion(args, format[++i]);
+		{
+			if (format[i + 1] == '\0')
+				return (ERR);
+			i++;
+			num = ft_print_conversion(args, format[i]);
+		}
 		else
 			num = ft_print_char(format[i]);
 		if (num == ERR)
